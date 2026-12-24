@@ -75,8 +75,25 @@ main {
   position: sticky;
   top: 0;
   z-index: 10;
-  background: rgb(3 4 5 / 0.86);
-  backdrop-filter: blur(12px);
+  background: rgb(3 4 5 / 0.72);
+  -webkit-backdrop-filter: blur(10px) saturate(1.5);
+  backdrop-filter: blur(10px) saturate(1.5);
+}
+
+/* Clear at the top of the page, then glass once content scrolls underneath. */
+@supports (animation-timeline: scroll()) {
+  .site-header {
+    animation: header-glass linear both;
+    animation-timeline: scroll();
+    animation-range: 0 72px;
+  }
+}
+@keyframes header-glass {
+  from {
+    background: rgb(3 4 5 / 0);
+    -webkit-backdrop-filter: blur(0) saturate(1);
+    backdrop-filter: blur(0) saturate(1);
+  }
 }
 .site-header__inner {
   display: flex;
