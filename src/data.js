@@ -156,27 +156,95 @@ export const projects = [
 ]
 
 export const openSource = {
-  highlight: {
-    title: 'A chat that crashed before it started',
-    merged: 'Merged Sep 2026',
-    summary:
-      'Hermes WebUI treated some API credentials as plain text when they were really functions, so new chats failed on startup. I fixed how it recognises them, without ever running the credential itself.',
-    detail:
-      'I also added tests that reproduce the crash. 42 tests and 11 subtests passed across the affected areas.',
-    tech: 'Python, agent caching, regression testing',
-    link: { label: 'View PR #7398', href: 'https://github.com/nesquena/hermes-webui/pull/7398' },
-  },
-  // Repositories left out of the merged-work table.
-  excludedRepositories: ['cuhp-devs', 'agency-ai'],
-  // Shown while GitHub loads, or if it can't be reached.
-  fallback: [
-    { owner: 'voxgig', name: 'sdkgen', merged: 2, updatedAt: '2026-10-15' },
-    { owner: 'nesquena', name: 'hermes-webui', merged: 1, updatedAt: '2026-09-15' },
-    { owner: 'pchrysostomou', name: 'moirae', merged: 1, updatedAt: '2026-09-15' },
-    { owner: 'Lame-Coders', name: 'stringcast', merged: 1, updatedAt: '2026-06-15' },
-    { owner: 'Yugo206', name: 'Terminal-Arcade', merged: 2, updatedAt: '2026-06-15' },
-    { owner: 'lingdojo', name: 'kana-dojo', merged: 1, updatedAt: '2026-06-15' },
+  // What each merged pull request did. New ones appear on the page by themselves,
+  // with GitHub's title and first paragraph, until you write about them here.
+  // This list is also what shows while GitHub loads, or if it can't be reached.
+  pullRequests: [
+    {
+      repository: 'voxgig/sdkgen',
+      number: 193,
+      mergedAt: '2026-10-02',
+      title: 'C# clients that rejected empty settings',
+      summary:
+        'sdkgen generates client libraries for APIs. In its C# output, setting an option such as the API key to null caused an error instead of using the default value. I fixed the C# code so the default is used.',
+      detail:
+        'I also added tests that check for the same behaviour in C#, TypeScript and JavaScript, and sent a matching fix to the library this code comes from.',
+      tech: 'C#, TypeScript, regression testing',
+    },
+    {
+      repository: 'voxgig/sdkgen',
+      number: 194,
+      mergedAt: '2026-10-02',
+      title: 'A dependency nobody was told about',
+      summary:
+        'One sdkgen feature needs a second package, docgen, but the project never declared it. I listed it as optional with a minimum version, so npm now rejects a copy that is too old, and projects that don’t need it can leave it out.',
+      detail: 'Tests cover all three cases: not installed, new enough and too old.',
+      tech: 'npm, TypeScript, testing',
+    },
+    {
+      repository: 'nesquena/hermes-webui',
+      number: 7398,
+      mergedAt: '2026-09-10',
+      title: 'A chat that crashed before it started',
+      summary:
+        'Hermes WebUI treated some API credentials as plain text when they were really functions, so new chats failed on startup. I fixed how it recognises them, without ever running the credential itself.',
+      detail:
+        'I also added tests that reproduce the crash. 42 tests and 11 subtests passed across the affected areas.',
+      tech: 'Python, agent caching, regression testing',
+    },
+    {
+      repository: 'pchrysostomou/moirae',
+      number: 42,
+      mergedAt: '2026-09-01',
+      title: 'A map from the Raft paper to the code',
+      summary:
+        'Moirae implements Raft, a method that keeps a group of servers in agreement. I added an index to its guide that links each section of the original research paper to the files that implement it.',
+      detail:
+        'Checking it against the paper turned up two behaviours that were never cited, and section numbers that came from a different edition.',
+      tech: 'Distributed systems, documentation',
+    },
+    {
+      repository: 'Lame-Coders/stringcast',
+      number: 10,
+      mergedAt: '2026-06-19',
+      title: 'Windows support for an AI writing tool',
+      summary:
+        'Stringcast rewrites your text with AI when you type a short command. I added Windows support: it finds the app you are typing in, and stays out of apps running with higher permissions than its own.',
+      detail:
+        'If something fails, your clipboard is now put back as it was. Longer commands wait until you finish typing. I also wrote the Windows guide.',
+      tech: 'Rust, Windows API',
+    },
+    {
+      repository: 'Yugo206/Terminal-Arcade',
+      number: 76,
+      mergedAt: '2026-06-18',
+      title: 'A treasure chest game',
+      summary:
+        'A game for the terminal with four kinds of chest and 18 possible outcomes, from legendary items to traps that cost you health.',
+      detail: 'It includes a shop for keys and healing, and chests that open in animated text art.',
+      tech: 'Python',
+    },
+    {
+      repository: 'Yugo206/Terminal-Arcade',
+      number: 80,
+      mergedAt: '2026-06-18',
+      title: 'A fake loading screen game',
+      summary:
+        'A joke loading screen for tasks like “Searching for Motivation”, with a progress bar that stalls and more than 20 ways to fail.',
+      detail: 'You can enter your own task and pick a speed, down to a 56k dial-up connection.',
+      tech: 'Python',
+    },
+    {
+      repository: 'lingdojo/kana-dojo',
+      number: 20573,
+      mergedAt: '2026-06-13',
+      title: 'A line in the community notes',
+      summary: 'A small first contribution: I added a line to the project’s community notes.',
+      tech: 'Documentation',
+    },
   ],
+  // Repositories left out of the list.
+  excludedRepositories: ['cuhp-devs', 'agency-ai'],
 }
 
 export const experience = {

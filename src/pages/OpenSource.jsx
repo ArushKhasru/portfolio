@@ -1,64 +1,66 @@
-import { openSource, profile } from '../data'
-import useMergedWork, { allPullRequestsUrl } from '../hooks/useMergedWork'
+import { profile } from '../data'
+import usePullRequests, { allPullRequestsUrl } from '../hooks/usePullRequests'
 import Intro from '../components/Intro'
 import { ButtonLink, TextLink } from '../components/Links'
 
 const month = new Intl.DateTimeFormat('en', { month: 'short', year: 'numeric', timeZone: 'UTC' })
 
+function Contribution({ repository, number, title, summary, detail, tech, mergedAt }) {
+  return (
+    <details className="contribution">
+      <summary>
+        <h3>{title}</h3>
+        <span className="contribution__repository">{repository}</span>
+        <time dateTime={mergedAt}>{month.format(new Date(mergedAt))}</time>
+        <svg
+          className="contribution__chevron"
+          aria-hidden="true"
+          width="18"
+          height="18"
+          viewBox="0 0 20 20"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+        >
+          <path d="m4 7 6 6 6-6" />
+        </svg>
+      </summary>
+      <div className="contribution__body">
+        {summary && <p className="summary">{summary}</p>}
+        {detail && <p>{detail}</p>}
+        <div className="split">
+          {tech && <span className="tech">{tech}</span>}
+          <TextLink href={`https://github.com/${repository}/pull/${number}`}>View PR #{number}</TextLink>
+        </div>
+      </div>
+    </details>
+  )
+}
+
 export default function OpenSource() {
-  const { highlight } = openSource
-  const { rows, live } = useMergedWork()
+  const { items, live } = usePullRequests()
   return (
     <>
-      <Intro title="Open source">Fixes and features I’ve had merged into other people’s projects.</Intro>
-
-      <section className="card card--padded">
-        <div className="title-row">
-          <h2>{highlight.title}</h2>
-          <span className="pill">{highlight.merged}</span>
-        </div>
-        <p className="summary">{highlight.summary}</p>
-        <p>{highlight.detail}</p>
-        <div className="split">
-          <span className="tech">{highlight.tech}</span>
-          <TextLink href={highlight.link.href}>{highlight.link.label}</TextLink>
-        </div>
-      </section>
+      <Intro title="Open source">
+        Fixes and features I’ve had merged into other people’s projects. Select one to see what I did.
+      </Intro>
 
       <section className="stack">
-        <h2>Merged work</h2>
-        <table>
-          <thead>
-            <tr>
-              <th scope="col">Project</th>
-              <th scope="col">Merged PRs</th>
-              <th scope="col">Last update</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((row) => (
-              <tr key={`${row.owner}/${row.name}`}>
-                <th scope="row">
-                  <a href={`https://github.com/${row.owner}/${row.name}`}>{row.name}</a>
-                  <span>{row.owner}</span>
-                </th>
-                <td>{row.merged}</td>
-                <td>{month.format(new Date(row.updatedAt))}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
+        <h2>Merged pull requests</h2>
+        <div className="contributions">
+          {items.map((item) => (
+            <Contribution key={`${item.repository}#${item.number}`} {...item} />
+          ))}
+        </div>
         <div className="split">
-          <p className="note">
-            {live ? 'Updated live from GitHub.' : 'From my 10 most recent pull requests.'}
-          </p>
+          <p className="note">{live ? 'Updated live from GitHub.' : 'Saved list, newest first.'}</p>
           <TextLink href={allPullRequestsUrl}>See all on GitHub</TextLink>
         </div>
       </section>
 
       <section className="split sponsor">
         <p className="summary">Find my open-source work useful? You can support it on GitHub.</p>
-        <ButtonLink href={profile.sponsors} kind="soft">
+        <ButtonLink href={profile.sponsors} icon="heart" kind="soft">
           Sponsor
         </ButtonLink>
       </section>

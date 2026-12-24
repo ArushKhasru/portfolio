@@ -11,7 +11,7 @@ export default function Footer() {
             {profile.email}
           </a>
         </div>
-        <ButtonLink href={profile.booking} kind="soft">
+        <ButtonLink href={profile.booking} icon="calendar" kind="soft">
           Book a call
         </ButtonLink>
       </div>

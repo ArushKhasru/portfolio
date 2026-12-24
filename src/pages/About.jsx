@@ -25,7 +25,7 @@ export default function About() {
               <ButtonLink to="/projects" kind="main">
                 View projects
               </ButtonLink>
-              <ButtonLink href={profile.booking} kind="soft">
+              <ButtonLink href={profile.booking} icon="calendar" kind="soft">
                 Book a call
               </ButtonLink>
               <ButtonLink href={profile.cv} download>
