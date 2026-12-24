@@ -32,7 +32,9 @@ body {
   margin: 0;
   background-color: var(--page-bg);
   color: var(--page-fg);
-  font-family: 'Space Grotesk', sans-serif;
+  font-family: 'Space Grotesk Variable', 'Space Grotesk', system-ui, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
   transition:
     background-color 220ms ease,
     color 220ms ease;
