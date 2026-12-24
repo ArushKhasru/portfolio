@@ -6,6 +6,7 @@ import Router from './components/Router'
 import Starfield from './components/Starfield'
 import StartupLoader from './components/StartupLoader'
 import { useRouter } from './hooks/useRouter'
+import useTypedTitle from './hooks/useTypedTitle'
 import About from './pages/About'
 import Experience from './pages/Experience'
 import NotFound from './pages/NotFound'
@@ -40,14 +41,15 @@ function Site() {
   const mainRef = useRef(null)
   const previousPathRef = useRef(path)
 
+  useTypedTitle(title)
+
   useEffect(() => {
-    document.title = title
     // Move keyboard and screen-reader users to the new page, but not on first load.
     if (previousPathRef.current !== path) {
       mainRef.current.focus({ preventScroll: true })
       previousPathRef.current = path
     }
-  }, [path, title])
+  }, [path])
 
   return (
     <div className="night-sky">
